@@ -1,7 +1,7 @@
-# Astera Palm Oil Research
+# Palm
 
-Static research library for the four palm oil mill opportunities, with the original analysis and interactive models.
+Static sites hosted at https://pyae-sone-hmine.github.io/palm/
 
-Live site: https://pyae-sone-hmine.github.io/palm/
+- Research library: https://pyae-sone-hmine.github.io/palm/research/
 
-Open `index.html` locally, or serve the folder with `python3 -m http.server 8000`.
+Add another site by creating a new folder with its own `index.html`, for example `dashboard/`.
