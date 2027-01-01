@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astera Mill Flow — Palm Oil Mill Process Simulation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316344f'/%3E%3Cpath d='M16 6c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z' fill='%23f0a500'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css?v=3">
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="icon-btn only-narrow" aria-label="Toggle controls panel">☰</button>
+  <div class="brand"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 4c6 8 8 11 8 15a8 8 0 0 1-16 0c0-4 2-7 8-15z" fill="#f0a500"/></svg>
+    <div><strong>Astera Mill Flow</strong><span>Palm oil mill reference process</span></div></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-view="map" aria-selected="true">Process map</button>
+    <button role="tab" data-view="ref" aria-selected="false">Reference</button>
+  </nav>
+  <div class="seg" role="group" aria-label="Map view"><button data-mode="2d" title="2D schematic (V to switch)">2D</button><button data-mode="3d" title="3D model (V to switch)">3D</button></div>
+  <div class="search"><input id="q" type="search" placeholder="Find equipment or flow…" autocomplete="off" aria-label="Find equipment or flow"><div id="results" hidden></div></div>
+</header>
+
+<main id="view-map">
+  <aside id="side">
+    <section>
+      <div class="sec-h"><h2>Flow types</h2><span><button class="link" id="all-on">All</button><button class="link" id="all-off">None</button></span></div>
+      <div id="legend"></div>
+      <label class="check"><input type="checkbox" id="opt" checked> Optional / site-dependent routes</label>
+      <label class="check"><input type="checkbox" id="links" checked><span id="links-l"> Off-page connectors</span></label>
+    </section>
+    <section>
+      <div class="sec-h"><h2>Stations</h2><span><button class="link" id="exp-all">Expand</button><button class="link" id="col-all">Collapse</button></span></div>
+      <div id="stations"></div>
+    </section>
+  </aside>
+  <div id="stage">
+    <svg id="svg" aria-label="Palm oil mill process flow diagram"><defs id="defs"></defs><g id="world"></g></svg>
+    <div id="tip" hidden></div>
+    <div id="notice" role="status" hidden></div>
+    <div class="toolbar">
+      <button id="play" class="icon-btn" aria-label="Pause animation" title="Pause / play (Space)">❚❚</button>
+      <label class="speed">Speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1"><output id="speed-v">1×</output></label>
+      <i></i>
+      <button id="zout" class="icon-btn" aria-label="Zoom out">−</button>
+      <output id="zoom-v">100%</output>
+      <button id="zin" class="icon-btn" aria-label="Zoom in">+</button>
+      <button id="fit" class="btn">Fit</button>
+    </div>
+    <div class="status">Qualitative schematic · composite reference v2 · animation speed does not represent flow rate · not a P&amp;ID</div>
+  </div>
+  <aside id="detail" aria-live="polite"></aside>
+</main>
+
+<main id="view-ref" hidden>
+  <nav id="toc"></nav>
+  <article id="doc"></article>
+</main>
+
+<script src="data/model.js?v=3"></script>
+<script src="data/reference.js?v=3"></script>
+<script src="src/twin.js?v=3"></script>
+<script src="src/layout.js?v=3"></script>
+<script src="src/icons.js?v=3"></script>
+<script src="vendor/three.bundle.js"></script>
+<script src="src/assets3d.js?v=3"></script>
+<script src="src/view3d.js?v=3"></script>
+<script src="src/app.js?v=3"></script>
+</body>
+</html>
